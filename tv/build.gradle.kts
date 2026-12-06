@@ -159,11 +159,11 @@ android {
         create("dev") {
             dimension = "env"
             applicationId = "com.dev.bitchord.tv"
-            resValue("string", "app_name", "BitChord TV")
+            resValue("string", "app_name", "XynMusic TV")
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "BitChord TV")
+            resValue("string", "app_name", "XynMusic TV")
         }
     }
 
@@ -176,7 +176,8 @@ android {
         // exactly the failure the unsigned fallback above exists to avoid, so
         // the keystore has to be looked for rather than assumed.
         val store = signing.getProperty("storeFile")?.let { rootProject.file(it) }
-        if (store != null && store.exists()) {
+        // Fork XynMusic: file keystore kosong (hasil CI tanpa secrets) dianggap tidak ada.
+        if (store != null && store.exists() && store.length() > 100L) {
             create("release") {
                 storeFile = store
                 storePassword = signing.getProperty("storePassword")

@@ -158,7 +158,9 @@ android {
         // exactly the failure the unsigned fallback above exists to avoid, so
         // the keystore has to be looked for rather than assumed.
         val store = signing.getProperty("storeFile")?.let { rootProject.file(it) }
-        if (store != null && store.exists()) {
+        // Fork XynMusic: file keystore kosong (hasil CI tanpa secrets) dianggap
+        // tidak ada, supaya build tidak gagal saat memuat keystore rusak.
+        if (store != null && store.exists() && store.length() > 100L) {
             create("release") {
                 storeFile = store
                 storePassword = signing.getProperty("storePassword")
@@ -197,7 +199,9 @@ android {
             )
             // Null without a keystore to sign with: the build then produces
             // app-release-unsigned.apk instead of failing outright.
-            signingConfig = signingConfigs.findByName("release")
+            // Fork XynMusic: tanpa keystore rilis yang valid, tanda tangani
+            // dengan kunci debug supaya APK-nya tetap bisa dipasang.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
         /*
          * The release build, installable next to the dev and prod apps: same R8,

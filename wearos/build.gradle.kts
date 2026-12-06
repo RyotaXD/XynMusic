@@ -58,14 +58,15 @@ android {
         }
         create("prod") {
             dimension = "env"
-            resValue("string", "app_name", "BitChord")
+            resValue("string", "app_name", "XynMusic")
         }
     }
 
     signingConfigs {
         // The phone's keystore, found the same way app/build.gradle.kts finds it.
         val store = signing.getProperty("storeFile")?.let { rootProject.file(it) }
-        if (store != null && store.exists()) {
+        // Fork XynMusic: file keystore kosong (hasil CI tanpa secrets) dianggap tidak ada.
+        if (store != null && store.exists() && store.length() > 100L) {
             create("release") {
                 storeFile = store
                 storePassword = signing.getProperty("storePassword")
@@ -104,7 +105,7 @@ android {
             )
             // Null without a keystore, like the phone: an unsigned APK rather
             // than a build failure.
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
