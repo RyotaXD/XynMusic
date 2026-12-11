@@ -139,7 +139,7 @@
     <string name="clear_search">Hapus pencarian</string>
     <string name="downloaded">Diunduh</string>
     <string name="explore">Jelajahi</string>
-    <string name="library">Perpustakaan</string>
+    <string name="library">Koleksi Kamu</string>
     <string name="library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat YouTube Music Anda.</string>
     <string name="new_playlist">Playlist baru</string>
     <string name="on_device">Di Perangkat</string>
@@ -148,7 +148,7 @@
     <string name="play_next">Putar berikutnya</string>
     <string name="playlist">playlist</string>
     <string name="playlist_action">Playlist</string>
-    <string name="playlists">Playlist</string>
+    <string name="playlists">Playlist Kamu</string>
     <string name="recent_search_edit">Edit “%1$s”</string>
     <string name="recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
     <string name="recent_searches">Pencarian terbaru</string>
@@ -168,7 +168,7 @@
     <string name="shelf_for_you">Untuk Anda</string>
     <string name="shelf_forgotten_favorites">Favorit terlupakan</string>
     <string name="shelf_from_the_community">Dari komunitas</string>
-    <string name="shelf_from_your_library">Dari perpustakaan Anda</string>
+    <string name="shelf_from_your_library">Dari Koleksi Kamu</string>
     <string name="shelf_hits_today">Hits hari ini</string>
     <string name="shelf_listen_again">Dengarkan lagi</string>
     <string name="shelf_mixed_for_you">Campuran untuk Anda</string>

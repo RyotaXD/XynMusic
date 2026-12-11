@@ -105,7 +105,7 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
         Icon(
             painter = painterResource(R.drawable.ic_logo),
             contentDescription = null,
-            tint = secondary,
+            tint = Color.Unspecified,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .offset(shift.x.dp, shift.y.dp)
@@ -115,5 +115,5 @@ fun AmbientPlayer(np: NowPlaying, ambient: Ambient) {
     }
 }
 
-/** ic_logo's viewport, 730 x 484 — as the phone's Home draws it. */
-private const val LOGO_ASPECT = 730f / 484f
+/** ic_logo's viewport, 512 x 512 (XynMusic eagle mark) — as the phone's Home draws it. */
+private const val LOGO_ASPECT = 1f
